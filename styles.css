@@ -1,0 +1,187 @@
+/* styles.css - ORIGINAL CYAN/SEAGREEN + NEW NR LOGO */
+body {
+  background: linear-gradient(135deg, cyan 0%, seagreen 100%);
+}
+
+/* Login Page - Company Image Section */
+.company-image-section {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem 0 0 1rem;
+}
+
+.company-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.company-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.company-tagline {
+  text-align: center;
+  max-width: 400px;
+}
+
+/* NEW NR LOGO - Detailed business image */
+.logo-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  object-fit: cover;
+  border: 4px solid rgba(255,255,255,0.3);
+  transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.05);
+}
+
+/* Login Container */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    min-height: auto;
+    padding: 1rem;
+  }
+}
+
+/* cards / forms */
+.form {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.form.show {
+  display: block;
+}
+
+/* dashboard background */
+.dashboard-bg {
+  background: linear-gradient(135deg, #f8f9ff 0%, #e8f4ff 100%);
+}
+
+.dashboard-card {
+  border-radius: 1rem;
+}
+
+/* primary button */
+.btn-primary {
+  background: linear-gradient(135deg, cyan 0%, seagreen 100%);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, seagreen 0%, cyan 100%);
+  transform: translateY(-1px);
+}
+
+/* focus */
+.form-control:focus,
+.form-select:focus {
+  border-color: cyan;
+  box-shadow: 0 0 0 0.2rem rgba(0,255,255,0.25);
+}
+
+/* module cards */
+.module-card {
+  border-radius: 0.75rem;
+  color: #fff;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.module-card .module-icon {
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+
+.module-card .module-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* gradients per module */
+.module-sales {
+  background: linear-gradient(135deg, #5c6bc0, #3949ab);
+}
+
+.module-accounts {
+  background: linear-gradient(135deg, #ef5350, #e53935);
+}
+
+.module-users {
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+}
+
+.module-schemes {
+  background: linear-gradient(135deg, #ff9800, #fb8c00);
+}
+
+.module-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* disabled modules */
+.disabled-module {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* sales chart */
+#salesChart {
+  max-height: 400px;
+  margin: 0 auto;
+}
+/* Add to existing styles.css */
+.module-items {
+  background: linear-gradient(135deg, #7b1fa2, #4a148c);
+}
+
+#itemsGrid table th {
+  font-size: 0.85rem;
+  padding: 0.75rem 0.5rem;
+}
+
+#itemsGrid tbody tr {
+  cursor: pointer;
+}
+
+#itemsGrid tbody tr:hover {
+  background-color: rgba(0,123,255,.075);
+}
+
+.form-switch {
+  padding-left: 2.5rem !important;
+}

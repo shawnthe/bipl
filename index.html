@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NR Ispat & Power BI Portal</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="d-flex justify-content-center align-items-center min-vh-100 p-3">
+
+  <!-- LOGIN PAGE WITH COMPANY LOGO & IMAGE -->
+  <div class="container-fluid" id="authContainer">
+    <div class="row justify-content-center align-items-center min-vh-100 g-0">
+      <!-- Company Image Section -->
+      <div class="col-lg-6 col-md-6 d-none d-md-block">
+        <div class="company-image-section h-100">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=1000&fit=crop&crop=entropy&auto=format&fm=jpg&q=80" 
+               alt="NR Ispat & Power Plant" class="company-image">
+          <div class="company-overlay">
+            <div class="company-tagline">
+              <h3 class="fw-bold text-white mb-2">NR Ispat & Power Pvt Ltd</h3>
+              <p class="text-white-50 mb-0">Powering India's Industrial Future</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Login Form Section -->
+      <div class="col-lg-6 col-md-6 col-sm-12">
+        <div class="login-container">
+          <div class="business-logo mb-4 text-center">
+            <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=300&h=300&fit=crop&crop=entropy&crop=face&auto=format&fm=jpg&q=80" 
+                 alt="NR Ispat Logo" class="logo-img">
+            <h4 class="mt-3 mb-0 fw-bold text-primary">NR ISPAT & POWER</h4>
+            <p class="text-muted small mb-0">BI Portal</p>
+          </div>
+          
+          <div class="card form show" id="loginCard">
+            <div class="card-body p-4 p-md-5">
+              <div class="text-center mb-4"> 
+                <h2 class="fw-bold text-primary mb-2">
+                  <i class="fas fa-chart-line me-2"></i>BI Portal
+                </h2>
+                <p class="text-muted">Welcome back to NR Ispat Analytics</p>
+              </div>
+
+              <form id="loginForm" novalidate>
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                    <input type="email" class="form-control" id="loginEmail" placeholder="Email" required autocomplete="email">
+                    <div class="invalid-feedback">Enter valid email</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <input type="password" class="form-control" id="loginPass" placeholder="Password" required minlength="6" autocomplete="current-password">
+                    <div class="invalid-feedback">Password should be at least 6 characters</div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" id="loginBtn">
+                  Login <span class="spinner-border spinner-border-sm ms-2 d-none" id="loginSpin"></span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-body text-center p-5">
+          <i class="fas fa-check-circle text-success mb-3 fs-1"></i>
+          <h3 class="fw-bold mb-2" id="modalTitle">Success!</h3>
+          <p class="text-muted mb-4" id="modalMsg">Welcome to NR Ispat BI Portal</p>
+          <button class="btn btn-success btn-lg" id="dashboardRedirect">Go to Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboard" class="container-fluid d-none min-vh-100 py-5 dashboard-bg">
+    <div class="row justify-content-center">
+      <div class="col-lg-11">
+        <div class="card shadow-lg dashboard-card">
+          <div class="card-header bg-white border-0 py-4 d-flex justify-content-between align-items-center">
+            <div>
+              <h3 class="mb-1"><i class="fas fa-chart-bar me-2"></i>NR Ispat BI Portal</h3>
+              <small class="text-muted" id="welcomeText">Welcome, user | Role: user</small>
+            </div>
+            <button class="btn btn-outline-secondary btn-sm" id="logoutBtn">
+              <i class="fas fa-sign-out-alt me-1"></i>Logout
+            </button>
+          </div>
+
+          <hr class="m-0">
+
+          <div class="card-body p-4">
+            <h5 class="mb-3">
+              <i class="fas fa-layer-group me-2"></i>Select Business Module
+            </h5>
+
+            <div class="row g-4">
+              <!-- Sales & Distribution -->
+              <div class="col-md-3">
+                <div class="module-card module-sales" data-module="sales">
+                  <div class="module-icon"><i class="fas fa-chart-line"></i></div>
+                  <div class="module-title">Sales & Distribution</div>
+                </div>
+                <button class="btn btn-light w-100 mt-2 module-enter" data-module="sales">
+                  Enter Sales & Distribution Module
+                </button>
+              </div>
+
+              <!-- Accounts & Finance -->
+              <div class="col-md-3">
+                <div class="module-card module-accounts" data-module="accounts">
+                  <div class="module-icon"><i class="fas fa-coins"></i></div>
+                  <div class="module-title">Accounts & Finance</div>
+                </div>
+                <button class="btn btn-light w-100 mt-2 module-enter" data-module="accounts">
+                  Enter Accounts & Finance Module
+                </button>
+              </div>
+
+              <!-- User Management -->
+              <div class="col-md-3">
+                <div class="module-card module-users" data-module="users">
+                  <div class="module-icon"><i class="fas fa-users-cog"></i></div>
+                  <div class="module-title">User Management</div>
+                </div>
+                <button class="btn btn-light w-100 mt-2 module-enter" data-module="users">
+                  Enter User Management Module
+                </button>
+              </div>
+
+              <!-- Scheme Management -->
+              <div class="col-md-3">
+                <div class="module-card module-schemes" data-module="schemes">
+                  <div class="module-icon"><i class="fas fa-trophy"></i></div>
+                  <div class="module-title">Scheme Management</div>
+                </div>
+                <button class="btn btn-light w-100 mt-2 module-enter" data-module="schemes">
+                  Enter Scheme Management Module
+                </button>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="module-card module-items" data-module="items">
+                    <div class="module-icon"><i class="fas fa-boxes"></i></div>
+                    <div class="module-title">Item Master</div>
+                </div>
+                <button class="btn btn-light w-100 mt-2 module-enter" data-module="items">
+                    Enter Item Master
+                </button>
+            </div>
+        </div>
+
+
+            <!-- Dynamic content area -->
+            <div id="moduleContent" class="mt-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
